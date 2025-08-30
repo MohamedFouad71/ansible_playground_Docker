@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  master:
+    image: ubuntu-python
+    container_name: master
+    tty: true
+    command: sleep infinity
+    networks:
+      ansible_net:
+        ipv4_address: 172.28.0.11
+
+  host1:
+    image: ubuntu-python
+    container_name: host1
+    tty: true
+    command: sleep infinity
+    networks:
+      ansible_net:
+        ipv4_address: 172.28.0.12
+
+  host2:
+    image: ubuntu-python
+    container_name: host2
+    tty: true
+    command: sleep infinity
+    networks:
+      ansible_net:
+        ipv4_address: 172.28.0.13
+
+networks:
+  ansible_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
